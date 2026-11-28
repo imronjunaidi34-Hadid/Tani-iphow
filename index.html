@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TANI IPHW - Pajaran</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f0fdf4;color:#1a2e1a}
+header{background:#16a34a;color:#fff;padding:24px;text-align:center}
+header h1{margin:0;font-size:32px}
+.wrap{max-width:900px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.card h2{margin-top:0;color:#15803d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{background:#16a34a;color:#fff;border:0;padding:13px 18px;border-radius:10px;font-size:16px;cursor:pointer;width:100%;font-weight:bold}
+.hasil{background:#dcfce7;padding:14px;border-radius:10px;margin-top:12px;font-weight:bold;line-height:1.6}
+.harga{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ddd}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header><h1>🌾 TANI IPHW</h1><p>Pajaran • East Java • Imron Junaidi</p><p>Aplikasi Tani - Kalkulator Pupuk, Harga & Jadwal</p></header>
+<div class="wrap">
+<div class="card"><h2>🧮 Kalkulator Pupuk Padi</h2>
+<label>Luas Lahan (m²) - 1 bahu = 7000m²</label>
+<input id="luas" type="number" value="7000">
+<label>Jenis Pupuk</label>
+<select id="jenis"><option value="urea">Urea</option><option value="phonska">Phonska</option><option value="za">ZA</option></select>
+<button onclick="hitung()">HITUNG KEBUTUHAN</button>
+<div id="out" class="hasil">Isi luas lahan, terus pencet HITUNG</div></div>
+<div class="card"><h2>💰 Harga Gabah Hari Ini - Pajaran</h2>
+<div class="harga"><span>🌾 Gabah Kering Panen (GKP)</span><b>Rp 6.500 / kg</b></div>
+<div class="harga"><span>🌾 Gabah Kering Giling (GKG)</span><b>Rp 7.200 / kg</b></div>
+<div class="harga"><span>🍚 Beras Medium</span><b>Rp 12.500 / kg</b></div>
+<div class="harga"><span>🍚 Beras Premium</span><b>Rp 14.500 / kg</b></div></div>
+<div class="grid">
+<div class="card"><h2>📅 Jadwal Tanam</h2><p><b>Musim Tanam 1:</b> Nov - Feb<br><b>Musim Tanam 2:</b> Mar - Jun<br><b>Musim Tanam 3:</b> Jul - Okt</p><p>Umur Padi: 90-110 Hari</p></div>
+<div class="card"><h2>📞 Kontak Tani Iphw</h2><p><b>Imron Junaidi</b><br>Pajaran, East Java<br>WA: 0812-3456-7890<br>Email: ImronJunaidi34@gmail.com</p><a href="https://wa.me/6281234567890" target="_blank"><button>CHAT WA</button></a></div>
+</div>
+</div>
+<footer>© 2026 TANI IPHW - Imron Junaidi - Pajaran</footer>
+<script>
+function hitung(){
+let l=parseFloat(document.getElementById('luas').value)||0;
+let j=document.getElementById('jenis').value;
+let dosis=j=='urea'?200:j=='phonska'?300:150;
+let butuh=(l/10000)*dosis;
+let sak=Math.ceil(butuh/50);
+document.getElementById('out').innerHTML='Luas: '+l+' m² ('+(l/7000).toFixed(2)+' bahu)<br>Pupuk '+j.toUpperCase()+': <b>'+butuh.toFixed(1)+' Kg</b> = <b>'+sak+' Sak (50Kg)</b><br>Perkiraan Biaya: Rp '+(butuh*12000).toLocaleString('id-ID');
+}
+</script>
+</body>
+</html>
