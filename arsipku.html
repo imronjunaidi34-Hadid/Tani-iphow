@@ -1,95 +1,110 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arsipku - Imron J</title>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsipku - Arsip Dokumen</title>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#f0f4f0;padding-bottom:90px}
-.header{background:#16a34a;color:white;padding:18px;text-align:center;border-radius:0 0 20px 20px}
-.header h1{margin:0;font-size:24px}
-.header p{margin:5px 0 0;font-size:13px;opacity:.9}
-.stats{display:flex;gap:10px;padding:12px}
-.card{flex:1;background:white;padding:12px;border-radius:12px;text-align:center;box-shadow:0 2px 8px #0001}
-.card b{font-size:20px;color:#16a34a}
-.search{padding:0 12px}
-.search input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd}
-.cats{display:flex;gap:8px;overflow:auto;padding:12px}
-.cats button{white-space:nowrap;padding:8px 14px;border-radius:20px;border:1px solid #16a34a;background:white;color:#16a34a}
-.cats button.active{background:#16a34a;color:white}
-.list{padding:0 12px;display:grid;gap:12px}
-.item{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0001}
-.item img{width:100%;height:180px;object-fit:cover;cursor:pointer}
-.item div{padding:10px}
-.item h3{margin:0}
-.item small{color:gray}
-.btns{display:flex;gap:8px;margin-top:8px}
-.btns button{flex:1;padding:8px;border:none;border-radius:8px}
-.view{background:#16a34a;color:white}
-.del{background:#fee2e2;color:#dc2626}
-.fab{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#16a34a;color:white;border:none;width:60px;height:60px;border-radius:50%;font-size:30px;box-shadow:0 4px 15px #0005}
-.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:99}
-.modal.open{display:flex}
-.sheet{background:white;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:18px;max-height:90vh;overflow:auto}
-.sheet input,.sheet select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
-.row{display:flex;gap:10px}
-.row label{flex:1;text-align:center;background:#f0fdf4;border:2px dashed #16a34a;padding:14px;border-radius:12px;cursor:pointer}
-.save{width:100%;background:#16a34a;color:white;border:none;padding:14px;border-radius:12px;font-size:16px;margin-top:10px}
-.close{float:right;border:none;background:none;font-size:20px}
-#preview{width:100%;border-radius:12px;display:none;margin-top:10px}
-#viewer{position:fixed;inset:0;background:black;display:none;align-items:center;justify-content:center;z-index:200}
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f0f7f2;padding-bottom:90px}
+.top{background:#0b6b4a;color:white;padding:20px;border-radius:0 0 22px 22px}
+.top small{font-size:16px}.top h1{font-size:52px;margin:2px 0}.top .row{display:flex;gap:30px;margin-top:10px}.top .row b{font-size:22px}.top .row span{font-size:14px;opacity:.9}
+h2{padding:0 16px;font-size:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.kartu{background:white;border:1px solid #dcebe3;border-radius:16px;padding:16px;text-align:center;cursor:pointer}
+.kartu .icon{font-size:38px}.kartu b{font-size:16px;display:block;margin-top:6px}.kartu span{color:#888;font-size:14px}
+.card{background:white;border-radius:16px;padding:14px;margin:12px 16px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:8px}
+button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:bold;cursor:pointer;margin-top:10px}
+.btn-hijau{background:#0b6b4a;color:white}.btn-abu{background:#e5e7eb}.btn-merah{background:#dc2626;color:white}.btn-biru{background:#2563eb;color:white}
+.item{border:1px solid #eee;border-radius:12px;padding:10px;margin-top:10px}.item img{width:100%;border-radius:10px;margin-top:8px;cursor:pointer}
+.pdf-box{background:#fee2e2;border:1px dashed #dc2626;border-radius:10px;padding:18px;text-align:center;margin-top:8px;cursor:pointer}
+.pdf-box b{font-size:18px;color:#dc2626}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 12px;border-top:1px solid #eee}
+.bottom div{text-align:center;font-size:12px;color:#888;cursor:pointer}.bottom div.on{color:#0b6b4a;font-weight:bold}.bottom .plus{background:#0b6b4a;color:white;width:56px;height:56px;border-radius:50%;font-size:32px;line-height:56px;margin-top:-28px;text-align:center}
+.hidden{display:none}
+.foto-btn{display:flex;gap:8px}.foto-btn label{flex:1;text-align:center;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer}
+#viewer{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:999}
 #viewer.open{display:flex}
-#viewer img{max-width:100%;max-height:100%}
-#viewer span{position:absolute;top:15px;right:20px;color:white;font-size:30px;background:#0008;padding:5px 12px;border-radius:50%}
-#viewer p{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:white;background:#0008;padding:8px}
-</style>
-</head>
-<body>
-<div class="header"><h1>📁 ARSIPKU</h1><p>Arsip Dokumen - Imron Junaidi</p></div>
-<div class="stats">
-<div class="card"><b id="total">0</b><br>Total Dokumen</div>
-<div class="card"><b id="kat">0</b><br>Kategori</div>
-</div>
-<div class="search"><input id="cari" placeholder="🔍 Cari KTP, KK, Ijazah..." oninput="tampil()"></div>
-<div class="cats" id="cats"></div>
-<div class="list" id="list"></div>
-<button class="fab" onclick="buka()">+</button>
+#viewer img{max-width:100%;max-height:100%;object-fit:contain}
+#viewer span{position:absolute;top:15px;right:20px;color:white;font-size:30px;background:#0008;padding:5px 14px;border-radius:50%;z-index:1000}
+#viewer p{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:white;background:#0008;padding:10px;margin:0}
+#pdfViewer{position:fixed;inset:0;background:white;display:none;flex-direction:column;z-index:999}
+#pdfViewer.open{display:flex}
+#pdfViewer iframe{flex:1;width:100%;border:0}
+#pdfTop{background:#0b6b4a;color:white;padding:12px;display:flex;justify-content:space-between;align-items:center}
+#pdfTop button{width:auto;background:white;color:#0b6b4a;padding:8px 14px;margin:0}
+</style></head><body>
 
-<div class="modal" id="modal"><div class="sheet">
-<button class="close" onclick="tutup()">✕</button>
-<h3>Tambah Dokumen</h3>
-<input id="nama" placeholder="Nama Dokumen, misal: KTP Imron">
-<select id="kategori"><option>KTP</option><option>KK</option><option>Ijazah</option><option>Akta</option><option>SIM</option><option>STNK</option><option>Sertifikat</option><option>Lainnya</option></select>
-<div class="row">
-<label>📸 KAMERA<input type="file" accept="image/*" capture="environment" hidden onchange="baca(this)"></label>
-<label>🖼️ GALERI<input type="file" accept="image/*" hidden onchange="baca(this)"></label>
+<div id="halBeranda">
+<div class="top"><small>Total dokumen</small><h1 id="totalDok">0</h1><div class="row"><div><b id="totalKat">12</b><br><span>kategori</span></div><div><b id="perlu">0</b><br><span>perlu diperbarui</span></div></div></div>
+<h2>Kategori</h2><div class="grid" id="gridKat"></div>
 </div>
-<img id="preview">
-<button class="save" onclick="simpan()">💾 SIMPAN DOKUMEN</button>
-</div></div>
+
+<div id="halDokumen" class="hidden">
+<h2>📁 Semua Dokumen</h2>
+<div class="card"><input id="cariDok" placeholder="Cari nama dokumen..." oninput="renderDokumen()"><select id="filterKat" onchange="renderDokumen()"><option value="">Semua Kategori</option></select></div>
+<div id="listDok" style="padding:0 16px"></div>
+</div>
+
+<div id="halTambah" class="hidden">
+<h2>➕ Tambah Dokumen</h2>
+<div class="card">
+<label>Nama Dokumen</label><input id="namaDok" placeholder="Contoh: KTP Imron / SK Sekolah">
+<label>Kategori</label><select id="katDok"></select>
+<label>Nomor Dokumen (Opsional)</label><input id="nomorDok" placeholder="Contoh: 3512...">
+<label>Tanggal Berlaku Sampai (Opsional)</label><input id="expDok" type="date">
+<label>Foto / File Dokumen</label>
+<div class="foto-btn">
+<label style="background:#0b6b4a;color:white">📸 KAMERA<input type="file" accept="image/*" capture="environment" style="display:none" onchange="pilihFoto(this)"></label>
+<label style="background:#e0e7ff">🖼️ GALERI<input type="file" accept="image/*" style="display:none" onchange="pilihFoto(this)"></label>
+</div>
+<div class="foto-btn" style="margin-top:8px">
+<label style="background:#dc2626;color:white">📄 UPLOAD PDF<input type="file" accept="application/pdf,.pdf" style="display:none" onchange="pilihPdf(this)"></label>
+</div>
+<img id="preview" style="width:100%;border-radius:10px;margin-top:10px;display:none">
+<div id="previewPdf" style="display:none;background:#fee2e2;border:1px dashed #dc2626;border-radius:10px;padding:14px;text-align:center;margin-top:10px"><b style="color:#dc2626">📄 <span id="namaPdf"></span></b><br><small>PDF siap disimpan</small></div>
+<button class="btn-hijau" onclick="simpanDok()">💾 SIMPAN DOKUMEN</button>
+<button class="btn-abu" onclick="pindah('beranda')">BATAL</button>
+</div>
+</div>
+
+<div id="halSampah" class="hidden"><h2>🗑️ Sampah</h2><div id="listSampah" style="padding:0 16px"></div><div style="padding:0 16px"><button class="btn-merah" onclick="kosongkanSampah()">KOSONGKAN SAMPAH</button></div></div>
+
+<div id="halPengaturan" class="hidden"><h2>⚙️ Pengaturan</h2><div class="card"><b>Arsipku - Versi Sekolah</b><br><small>Data tersimpan di HP ini saja (aman, tidak dikirim ke internet).<br><br>Tips: Simpan link ini di Home Screen HP biar kayak aplikasi.</small><br><button class="btn-merah" onclick="if(confirm('Hapus SEMUA data?')){localStorage.clear();location.reload()}">HAPUS SEMUA DATA</button><button class="btn-abu" onclick="exportData()">📤 BACKUP / EXPORT DATA</button></div></div>
+
+<div class="bottom">
+<div id="navBeranda" class="on" onclick="pindah('beranda')">🏠<br>Beranda</div>
+<div id="navDokumen" onclick="pindah('dokumen')">📁<br>Dokumen</div>
+<div class="plus" onclick="pindah('tambah')">+</div>
+<div id="navSampah" onclick="pindah('sampah')">🗑️<br>Sampah</div>
+<div id="navPengaturan" onclick="pindah('pengaturan')">⚙️<br>Pengaturan</div>
+</div>
 
 <div id="viewer" onclick="this.classList.remove('open')"><span>✕</span><img id="viewerImg"><p id="viewerText"></p></div>
+<div id="pdfViewer"><div id="pdfTop"><b id="pdfTitle">PDF</b><button onclick="tutupPdf()">✕ TUTUP</button></div><iframe id="pdfFrame"></iframe></div>
 
 <script>
-let data=JSON.parse(localStorage.getItem('arsipku')||'[]');
-let foto=''; let filter='Semua';
-function buka(){document.getElementById('modal').classList.add('open')}
-function tutup(){document.getElementById('modal').classList.remove('open')}
-function baca(el){let r=new FileReader();r.onload=e=>{foto=e.target.result;let p=document.getElementById('preview');p.src=foto;p.style.display='block'};r.readAsDataURL(el.files[0])}
-function simpan(){let n=document.getElementById('nama').value;let k=document.getElementById('kategori').value;if(!n||!foto){alert('Isi nama & foto dulu!');return}data.unshift({nama:n,kat:k,foto:foto,tgl:new Date().toLocaleDateString('id-ID')});localStorage.setItem('arsipku',JSON.stringify(data));document.getElementById('nama').value='';foto='';document.getElementById('preview').style.display='none';tutup();tampil();alert('Tersimpan!')}
+let KATS=[{K:'KTP',icon:'🪪'},{K:'Kartu Keluarga',icon:'👨‍👩‍👧'},{K:'Akta',icon:'📜'},{K:'Ijazah',icon:'🎓'},{K:'Paspor',icon:'🛂'},{K:'SIM',icon:'🚗'},{K:'STNK',icon:'📄'},{K:'BPJS',icon:'🏥'},{K:'Asuransi',icon:'🛡️'},{K:'Sertifikat',icon:'📑'},{K:'Piagam',icon:'🏅'},{K:'Lainnya',icon:'📂'}];
+let dok=JSON.parse(localStorage.getItem('arsipku')||'[]');
+let sampah=JSON.parse(localStorage.getItem('arsipku_sampah')||'[]');
+let fotoTemp=""; let tipeTemp="foto"; let namaFileTemp="";
+function save(){localStorage.setItem('arsipku',JSON.stringify(dok));localStorage.setItem('arsipku_sampah',JSON.stringify(sampah));}
 function lihatGambar(src,nama){document.getElementById('viewerImg').src=src;document.getElementById('viewerText').innerText=nama;document.getElementById('viewer').classList.add('open')}
-function tampil(){
-let c=document.getElementById('cari').value.toLowerCase();
-let cats=['Semua',...new Set(data.map(d=>d.kat))];
-document.getElementById('cats').innerHTML=cats.map(x=>`<button class="${x==filter?'active':''}" onclick="filter='${x}';tampil()">${x}</button>`).join('');
-document.getElementById('total').innerText=data.length;
-document.getElementById('kat').innerText=new Set(data.map(d=>d.kat)).size;
-let f=data.filter(d=>(filter=='Semua'||d.kat==filter)&&(d.nama.toLowerCase().includes(c)||d.kat.toLowerCase().includes(c)));
-document.getElementById('list').innerHTML=f.length?f.map((d,i)=>`<div class="item"><img src="${d.foto}" onclick="lihatGambar('${d.foto}','${d.nama}')"><div><h3>${d.nama}</h3><small>${d.kat} • ${d.tgl}</small><div class="btns"><button class="view" onclick="lihatGambar('${d.foto}','${d.nama}')">👁️ Lihat</button><button class="del" onclick="hapus(${data.indexOf(d)})">🗑️ Hapus</button></div></div></div>`).join(''):'<p style="text-align:center;color:gray">Belum ada dokumen. Pencet +</p>';
-}
-function hapus(i){if(confirm('Hapus dokumen ini?')){data.splice(i,1);localStorage.setItem('arsipku',JSON.stringify(data));tampil()}}
-tampil();
-</script>
-</body>
-</html>
+function lihatPdf(src,nama){document.getElementById('pdfFrame').src=src;document.getElementById('pdfTitle').innerText=nama;document.getElementById('pdfViewer').classList.add('open')}
+function tutupPdf(){document.getElementById('pdfViewer').classList.remove('open');document.getElementById('pdfFrame').src=''}
+function pindah(m){['beranda','dokumen','tambah','sampah','pengaturan'].forEach(x=>{document.getElementById('hal'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==m);});document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));let nav=document.getElementById('nav'+m.charAt(0).toUpperCase()+m.slice(1));if(nav)nav.classList.add('on');if(m=='beranda')renderBeranda();if(m=='dokumen')renderDokumen();if(m=='sampah')renderSampah();}
+function renderBeranda(){document.getElementById('totalDok').innerText=dok.length;let exp=dok.filter(d=>d.exp&&new Date(d.exp)<new Date()).length;document.getElementById('perlu').innerText=exp;let g=document.getElementById('gridKat');g.innerHTML='';KATS.forEach(k=>{let j=dok.filter(d=>d.kat==k.K).length;g.innerHTML+=`<div class="kartu" onclick="bukaKat('${k.K}')"><div class="icon">${k.icon}</div><b>${k.K}</b><span>${j} dok</span></div>`;});}
+function bukaKat(k){document.getElementById('filterKat').value=k;pindah('dokumen');}
+function pilihFoto(inp){if(!inp.files[0])return;let r=new FileReader();r.onload=e=>{fotoTemp=e.target.result;tipeTemp='foto';namaFileTemp='';let p=document.getElementById('preview');p.src=fotoTemp;p.style.display='block';document.getElementById('previewPdf').style.display='none';};r.readAsDataURL(inp.files[0]);}
+function pilihPdf(inp){if(!inp.files[0])return;if(inp.files[0].size>4000000)return alert('PDF kegedean! Max 4MB.');let r=new FileReader();r.onload=e=>{fotoTemp=e.target.result;tipeTemp='pdf';namaFileTemp=inp.files[0].name;document.getElementById('preview').style.display='none';document.getElementById('namaPdf').innerText=namaFileTemp;document.getElementById('previewPdf').style.display='block';};r.readAsDataURL(inp.files[0]);}
+function simpanDok(){let n=document.getElementById('namaDok').value.trim();let k=document.getElementById('katDok').value;if(!n)return alert('Isi nama dokumen!');if(!fotoTemp)return alert('Foto / Upload PDF dulu!');dok.unshift({nama:n,kat:k,nomor:document.getElementById('nomorDok').value,exp:document.getElementById('expDok').value,foto:fotoTemp,tipe:tipeTemp,namaFile:namaFileTemp,tgl:new Date().toLocaleDateString('id-ID')});save();document.getElementById('namaDok').value='';document.getElementById('nomorDok').value='';document.getElementById('expDok').value='';fotoTemp='';tipeTemp='foto';document.getElementById('preview').style.display='none';document.getElementById('previewPdf').style.display='none';alert('Tersimpan!');pindah('beranda');}
+function isPdf(d){return d.tipe=='pdf'||(d.foto&&d.foto.indexOf('application/pdf')>-1)}
+function tampilFile(d,idx,arrName){if(isPdf(d)){return `<div class="pdf-box" onclick="lihatPdf(${arrName}[${idx}].foto,'${d.nama}')"><b>📄 FILE PDF</b><br><small>${d.namaFile||'Dokumen PDF'} - Tutuk kanggo mbukak</small></div><button class="btn-biru" onclick="lihatPdf(${arrName}[${idx}].foto,'${d.nama}')">📄 BUKA PDF</button>`;}else{return `<img src="${d.foto}" onclick="lihatGambar(${arrName}[${idx}].foto,'${d.nama}')"><button class="btn-hijau" onclick="lihatGambar(${arrName}[${idx}].foto,'${d.nama}')">👁️ LIHAT GAMBAR</button>`;}}
+function renderDokumen(){let q=document.getElementById('cariDok').value.toLowerCase();let f=document.getElementById('filterKat').value;let list=dok.filter(d=>(!q||d.nama.toLowerCase().includes(q))&&(!f||d.kat==f));let el=document.getElementById('listDok');if(!list.length)el.innerHTML='<p style="text-align:center;color:#888">Belum ada dokumen.</p>';else el.innerHTML=list.map((d,i)=>{let idx=dok.indexOf(d);let expTxt=d.exp?`<br>Berlaku s/d: ${d.exp} ${new Date(d.exp)<new Date()?'<b style="color:red">⚠️ KADALUWARSA</b>':''}`:'';return `<div class="item"><b>${d.nama}</b> - ${d.kat} ${isPdf(d)?'📄 PDF':''}<br><small>${d.nomor||''} ${expTxt}</small>${tampilFile(d,idx,'dok')}<button class="btn-abu" onclick="hapusDok(${idx})">🗑️ Pindah ke Sampah</button></div>`;}).join('');}
+function hapusDok(i){sampah.unshift(dok[i]);dok.splice(i,1);save();renderBeranda();renderDokumen();}
+function renderSampah(){let el=document.getElementById('listSampah');if(!sampah.length)el.innerHTML='<p style="text-align:center;color:#888">Sampah kosong.</p>';else el.innerHTML=sampah.map((d,i)=>{let fileHtml='';if(isPdf(d)){fileHtml=`<div class="pdf-box" onclick="lihatPdf(sampah[${i}].foto,'${d.nama}')"><b>📄 FILE PDF</b></div>`;}else{fileHtml=`<img src="${d.foto}" onclick="lihatGambar(sampah[${i}].foto,'${d.nama}')">`;}return `<div class="item"><b>${d.nama}</b> - ${d.kat}${fileHtml}<button class="btn-hijau" onclick="kembalikan(${i})">↩️ Kembalikan</button><button class="btn-merah" onclick="hapusPermanen(${i})">Hapus Permanen</button></div>`}).join('');}
+function kembalikan(i){dok.unshift(sampah[i]);sampah.splice(i,1);save();renderSampah();renderBeranda();}
+function hapusPermanen(i){sampah.splice(i,1);save();renderSampah();}
+function kosongkanSampah(){if(confirm('Kosongkan sampah?')){sampah=[];save();renderSampah();}}
+function exportData(){let blob=new Blob([JSON.stringify(dok)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-arsipku.json';a.click();}
+let katDok=document.getElementById('katDok');let filterKat=document.getElementById('filterKat');
+KATS.forEach(k=>{katDok.innerHTML+=`<option>${k.K}</option>`;filterKat.innerHTML+=`<option value="${k.K}">${k.K}</option>`;});
+renderBeranda();
+</script></body></html>
