@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsipku - Arsip Dokumen</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f0f7f2;padding-bottom:90px}
+.top{background:#0b6b4a;color:white;padding:20px;border-radius:0 0 22px 22px}
+.top small{font-size:16px}.top h1{font-size:52px;margin:2px 0}.top .row{display:flex;gap:30px;margin-top:10px}.top .row b{font-size:22px}.top .row span{font-size:14px;opacity:.9}
+h2{padding:0 16px;font-size:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.kartu{background:white;border:1px solid #dcebe3;border-radius:16px;padding:16px;text-align:center;cursor:pointer}
+.kartu .icon{font-size:38px}.kartu b{font-size:16px;display:block;margin-top:6px}.kartu span{color:#888;font-size:14px}
+.card{background:white;border-radius:16px;padding:14px;margin:12px 16px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:8px}
+button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:bold;cursor:pointer;margin-top:10px}
+.btn-hijau{background:#0b6b4a;color:white}.btn-abu{background:#e5e7eb}.btn-merah{background:#dc2626;color:white}
+.item{border:1px solid #eee;border-radius:12px;padding:10px;margin-top:10px}.item img{width:100%;border-radius:10px;margin-top:8px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0 12px;border-top:1px solid #eee}
+.bottom div{text-align:center;font-size:12px;color:#888;cursor:pointer}.bottom div.on{color:#0b6b4a;font-weight:bold}.bottom .plus{background:#0b6b4a;color:white;width:56px;height:56px;border-radius:50%;font-size:32px;line-height:56px;margin-top:-28px;text-align:center}
+.hidden{display:none}
+.foto-btn{display:flex;gap:8px}.foto-btn label{flex:1;text-align:center;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer}
+</style></head><body>
+
+<div id="halBeranda">
+<div class="top"><small>Total dokumen</small><h1 id="totalDok">0</h1><div class="row"><div><b id="totalKat">12</b><br><span>kategori</span></div><div><b id="perlu">0</b><br><span>perlu diperbarui</span></div></div></div>
+<h2>Kategori</h2><div class="grid" id="gridKat"></div>
+</div>
+
+<div id="halDokumen" class="hidden">
+<h2>📁 Semua Dokumen</h2>
+<div class="card"><input id="cariDok" placeholder="Cari nama dokumen..." oninput="renderDokumen()"><select id="filterKat" onchange="renderDokumen()"><option value="">Semua Kategori</option></select></div>
+<div id="listDok" style="padding:0 16px"></div>
+</div>
+
+<div id="halTambah" class="hidden">
+<h2>➕ Tambah Dokumen</h2>
+<div class="card">
+<label>Nama Dokumen</label><input id="namaDok" placeholder="Contoh: KTP Imron">
+<label>Kategori</label><select id="katDok"></select>
+<label>Nomor Dokumen (Opsional)</label><input id="nomorDok" placeholder="Contoh: 3512...">
+<label>Tanggal Berlaku Sampai (Opsional)</label><input id="expDok" type="date">
+<label>Foto Dokumen</label>
+<div class="foto-btn">
+<label style="background:#0b6b4a;color:white">📸 KAMERA<input type="file" id="fotoKamera" accept="image/*" capture="environment" style="display:none" onchange="pilihFoto(this)"></label>
+<label style="background:#e0e7ff">🖼️ GALERI<input type="file" id="fotoGaleri" accept="image/*" style="display:none" onchange="pilihFoto(this)"></label>
+</div>
+<img id="preview" style="width:100%;border-radius:10px;margin-top:10px;display:none">
+<button class="btn-hijau" onclick="simpanDok()">💾 SIMPAN DOKUMEN</button>
+<button class="btn-abu" onclick="pindah('beranda')">BATAL</button>
+</div>
+</div>
+
+<div id="halSampah" class="hidden"><h2>🗑️ Sampah</h2><div id="listSampah" style="padding:0 16px"></div><div style="padding:0 16px"><button class="btn-merah" onclick="kosongkanSampah()">KOSONGKAN SAMPAH</button></div></div>
+
+<div id="halPengaturan" class="hidden"><h2>⚙️ Pengaturan</h2><div class="card"><b>Arsipku - Versi Sekolah</b><br><small>Data tersimpan di HP ini saja (aman, tidak dikirim ke internet).<br><br>Tips: Simpan link ini di Home Screen HP biar kayak aplikasi.</small><br><button class="btn-merah" onclick="if(confirm('Hapus SEMUA data?')){localStorage.clear();location.reload()}">HAPUS SEMUA DATA</button><button class="btn-abu" onclick="exportData()">📤 BACKUP / EXPORT DATA</button></div></div>
+
+<div class="bottom">
+<div id="navBeranda" class="on" onclick="pindah('beranda')">🏠<br>Beranda</div>
+<div id="navDokumen" onclick="pindah('dokumen')">📁<br>Dokumen</div>
+<div class="plus" onclick="pindah('tambah')">+</div>
+<div id="navSampah" onclick="pindah('sampah')">🗑️<br>Sampah</div>
+<div id="navPengaturan" onclick="pindah('pengaturan')">⚙️<br>Pengaturan</div>
+</div>
+
+<script>
+let KATS=[
+{K:'KTP',icon:'🪪'},{K:'Kartu Keluarga',icon:'👨‍👩‍👧'},{K:'Akta',icon:'📜'},{K:'Ijazah',icon:'🎓'},
+{K:'Paspor',icon:'🛂'},{K:'SIM',icon:'🚗'},{K:'STNK',icon:'📄'},{K:'BPJS',icon:'🏥'},
+{K:'Asuransi',icon:'🛡️'},{K:'Sertifikat',icon:'📑'},{K:'Piagam',icon:'🏅'},{K:'Lainnya',icon:'📂'}];
+let dok=JSON.parse(localStorage.getItem('arsipku')||'[]');
+let sampah=JSON.parse(localStorage.getItem('arsipku_sampah')||'[]');
+let fotoTemp="";
+function save(){localStorage.setItem('arsipku',JSON.stringify(dok));localStorage.setItem('arsipku_sampah',JSON.stringify(sampah));}
+function pindah(m){
+['beranda','dokumen','tambah','sampah','pengaturan'].forEach(x=>{document.getElementById('hal'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==m);});
+document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));
+let nav=document.getElementById('nav'+m.charAt(0).toUpperCase()+m.slice(1)); if(nav) nav.classList.add('on');
+if(m=='beranda') renderBeranda(); if(m=='dokumen') renderDokumen(); if(m=='sampah') renderSampah();
+}
+function renderBeranda(){
+document.getElementById('totalDok').innerText=dok.length;
+let exp=dok.filter(d=>d.exp && new Date(d.exp)<new Date()).length;
+document.getElementById('perlu').innerText=exp;
+let g=document.getElementById('gridKat'); g.innerHTML='';
+KATS.forEach(k=>{
+let j=dok.filter(d=>d.kat==k.K).length;
+g.innerHTML+=`<div class="kartu" onclick="bukaKat('${k.K}')"><div class="icon">${k.icon}</div><b>${k.K}</b><span>${j} dok</span></div>`;
+});
+}
+function bukaKat(k){ document.getElementById('filterKat').value=k; pindah('dokumen'); }
+function pilihFoto(inp){ if(!inp.files[0]) return; let r=new FileReader(); r.onload=e=>{fotoTemp=e.target.result; let p=document.getElementById('preview'); p.src=fotoTemp; p.style.display='block';}; r.readAsDataURL(inp.files[0]); }
+function simpanDok(){
+let n=document.getElementById('namaDok').value.trim(); let k=document.getElementById('katDok').value;
+if(!n) return alert('Isi nama dokumen!'); if(!fotoTemp) return alert('Foto dulu dokumen e!');
+dok.unshift({nama:n,kat:k,nomor:document.getElementById('nomorDok').value,exp:document.getElementById('expDok').value,foto:fotoTemp,tgl:new Date().toLocaleDateString('id-ID')});
+save(); document.getElementById('namaDok').value=''; document.getElementById('nomorDok').value=''; document.getElementById('expDok').value=''; fotoTemp=''; document.getElementById('preview').style.display='none';
+alert('Tersimpan!'); pindah('beranda');
+}
+function renderDokumen(){
+let q=document.getElementById('cariDok').value.toLowerCase(); let f=document.getElementById('filterKat').value;
+let list=dok.filter(d=>(!q||d.nama.toLowerCase().includes(q)) && (!f||d.kat==f));
+let el=document.getElementById('listDok');
+if(!list.length) el.innerHTML='<p style="text-align:center;color:#888">Belum ada dokumen.</p>';
+else el.innerHTML=list.map((d,i)=>{
+let idx=dok.indexOf(d);
+let expTxt=d.exp?`<br>Berlaku s/d: ${d.exp} ${new Date(d.exp)<new Date()?'<b style="color:red">⚠️ KADALUWARSA</b>':''}`:'';
+return `<div class="item"><b>${d.nama}</b> - ${d.kat}<br><small>${d.nomor||''} ${expTxt}</small><img src="${d.foto}"><button class="btn-abu" onclick="hapusDok(${idx})">🗑️ Pindah ke Sampah</button></div>`;
+}).join('');
+}
+function hapusDok(i){ sampah.unshift(dok[i]); dok.splice(i,1); save(); renderBeranda(); renderDokumen(); }
+function renderSampah(){
+let el=document.getElementById('listSampah');
+if(!sampah.length) el.innerHTML='<p style="text-align:center;color:#888">Sampah kosong.</p>';
+else el.innerHTML=sampah.map((d,i)=>`<div class="item"><b>${d.nama}</b> - ${d.kat}<img src="${d.foto}"><button class="btn-hijau" onclick="kembalikan(${i})">↩️ Kembalikan</button><button class="btn-merah" onclick="hapusPermanen(${i})">Hapus Permanen</button></div>`).join('');
+}
+function kembalikan(i){ dok.unshift(sampah[i]); sampah.splice(i,1); save(); renderSampah(); renderBeranda(); }
+function hapusPermanen(i){ sampah.splice(i,1); save(); renderSampah(); }
+function kosongkanSampah(){ if(confirm('Kosongkan sampah?')){sampah=[]; save(); renderSampah();} }
+function exportData(){ let blob=new Blob([JSON.stringify(dok)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='backup-arsipku.json'; a.click(); }
+// Isi dropdown
+let katDok=document.getElementById('katDok'); let filterKat=document.getElementById('filterKat');
+KATS.forEach(k=>{ katDok.innerHTML+=`<option>${k.K}</option>`; filterKat.innerHTML+=`<option value="${k.K}">${k.K}</option>`; });
+renderBeranda();
+</script></body></html>
